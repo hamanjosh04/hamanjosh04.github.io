@@ -1,13 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
   <head>
     <meta charset="utf-8">
-    <title>Redirecting...</title>
-    <!-- Replace the URL with your destination -->
-    <meta http-equiv="refresh" content="0; URL=http://116.126.230.148:8080">
-    <link rel="canonical" href="http://116.126.230.148:8080">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>북마크</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --card-hover: #334155;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 20px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 8px;
+      }
+      p.sub {
+        color: var(--muted);
+        margin: 0 0 32px;
+      }
+      .grid {
+        width: 100%;
+        max-width: 640px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+      }
+      a.bookmark {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 20px;
+        background: var(--card);
+        border: 1px solid transparent;
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--text);
+        transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      }
+      a.bookmark:hover {
+        background: var(--card-hover);
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      a.bookmark .name {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      a.bookmark .url {
+        font-size: 13px;
+        color: var(--muted);
+        word-break: break-all;
+      }
+      footer {
+        margin-top: 40px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+    </style>
   </head>
   <body>
-    <p>Redirecting to <a href="http://116.126.230.148:8080">Home</a>...</p>
+    <h1>북마크</h1>
+    <p class="sub">아래 링크 중 하나를 클릭하면 해당 페이지로 이동합니다.</p>
+
+    <!-- 링크를 추가하거나 수정하려면 아래 <a> 항목을 편집하세요 -->
+    <nav class="grid">
+      <a class="bookmark" href="http://116.126.230.148:8000">
+        <span class="name">J-POP 가사 독음·해석</span>
+        <span class="url">116.126.230.148:8000</span>
+      </a>
+      <a class="bookmark" href="http://116.126.230.148:8080">
+        <span class="name">Home</span>
+        <span class="url">http://116.126.230.148:8080</span>
+      </a>
+      <a class="bookmark" href="https://google.com">
+        <span class="name">Google</span>
+        <span class="url">https://google.com</span>
+      </a>
+    </nav>
+
+    <footer>원하는 링크를 추가하려면 index.html의 nav 안에 &lt;a&gt; 항목을 복사해 수정하세요.</footer>
   </body>
 </html>
